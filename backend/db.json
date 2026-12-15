@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "email": "santiquijano.pa@gmail.com",
+      "password": "$2a$10$sC9p2VGMar6J9mMSNTfqque8TqwHu5.Qho3KpOiZvbtyQNJU1RnZq",
+      "nombre": "David Santiago Quijano Patiño",
+      "role": "CLIENTE",
+      "id": 1
+    },
+    {
+      "email": "sad@sad",
+      "password": "$2a$10$aaMXKNleX7noY9pIKXvGc.uwNcXlSzKz91Y9w47Le/WFg6UjVNfkm",
+      "nombre": "sad",
+      "role": "CLIENTE",
+      "id": 2
+    }
+  ],
+  "espacios": [
+    {
+      "id": 1,
+      "nombre": "Auditorio A",
+      "capacidad": 80,
+      "descripcion": "Auditorio principal",
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Sala de sistemas 1",
+      "capacidad": 25,
+      "descripcion": "Equipos de cómputo",
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Sala de reuniones",
+      "capacidad": 12,
+      "descripcion": "Reuniones de equipo",
+      "activo": true
+    }
+  ],
+  "reservas": [
+    {
+      "espacioId": 1,
+      "fecha": "2026-12-17",
+      "horaInicio": "05:15",
+      "horaFin": "06:15",
+      "userId": 1,
+      "estado": "CANCELADA",
+      "creadaEn": "2026-12-10T19:15:22.187Z",
+      "id": 1
+    }
+  ]
+}

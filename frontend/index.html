@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReservaFácil</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>ReservaFácil</strong><small>Gestión de espacios</small></div>
+    <div id="session-area"></div>
+  </header>
+
+  <main class="container">
+    <section id="auth-view" class="panel auth-panel">
+      <h1>Bienvenido a ReservaFácil</h1>
+      <p>Inicia sesión para gestionar tus reservas.</p>
+      <div class="tabs">
+        <button id="show-login" class="tab active" type="button">Iniciar sesión</button>
+        <button id="show-register" class="tab" type="button">Crear cuenta</button>
+      </div>
+      <form id="login-form">
+        <label>Correo electrónico<input name="email" type="email" required autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary" type="submit">Ingresar</button>
+      </form>
+      <form id="register-form" class="hidden">
+        <label>Nombre completo<input name="nombre" required></label>
+        <label>Correo electrónico<input name="email" type="email" required autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" minlength="6" required autocomplete="new-password"></label>
+        <button class="primary" type="submit">Crear cuenta de cliente</button>
+      </form>
+      <p class="hint">Para la demostración, crea primero una cuenta de cliente. El rol ADMIN se asigna manualmente en la base simulada.</p>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome">
+        <div><h1 id="welcome-title">Hola</h1><p id="welcome-subtitle"></p></div>
+        <span id="role-pill" class="pill"></span>
+      </div>
+
+      <section id="admin-panel" class="panel hidden">
+        <h2>Administrar espacios</h2>
+        <form id="space-form" class="form-grid">
+          <label>Nombre<input name="nombre" required maxlength="80"></label>
+          <label>Capacidad<input name="capacidad" type="number" min="1" required></label>
+          <label class="wide">Descripción<input name="descripcion" maxlength="200"></label>
+          <button class="primary" type="submit">Registrar espacio</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Espacios disponibles</h2>
+        <div id="spaces-list" class="cards"></div>
+      </section>
+
+      <section id="booking-panel" class="panel">
+        <h2>Solicitar una reserva</h2>
+        <form id="booking-form" class="form-grid">
+          <label class="wide">Espacio<select name="espacioId" id="space-select" required></select></label>
+          <label>Fecha<input name="fecha" type="date" required></label>
+          <label>Hora de inicio<input name="horaInicio" type="time" required></label>
+          <label>Hora de finalización<input name="horaFin" type="time" required></label>
+          <button class="primary" type="submit">Crear reserva</button>
+        </form>
+        <p class="hint">Las reservas deben ser futuras, tener hora final posterior a la inicial y no cruzarse con otra reserva activa del mismo espacio.</p>
+      </section>
+
+      <section class="panel">
+        <h2 id="bookings-heading">Mis reservas</h2>
+        <div id="bookings-list"></div>
+      </section>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
